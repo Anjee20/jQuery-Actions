@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>jQuery Tutorial 2</title>
+    </head>
+    <body>
+
+        <div id="box"></div>
+        <div id="box2">We are learning jQuery</div>
+
+        <script src="js/jquery-3.7.1.min.js"></script>
+
+        <script>
+           
+            /*
+            //2nd technique jQuery():FIFO
+            jQuery(function($){
+                alert('Page Loaded Successfully 2');
+            });
+
+            //3rd technique:FIFO
+            $(document).ready(function($){
+                alert('Page Loaded Successfully 3');
+            });
+            */
+            
+            //jQuery Code 1st technique: High Priority
+            (function($){
+                //alert('Page Loaded Successfully 1');
+                $('div#box').html('Hello Good Morning'); //SET
+
+                //Getting the content
+                let x = $('#box2').html();
+                alert(x);
+                
+            })(jQuery);
+
+            
+        </script>
+
+    </body>
+</html>
